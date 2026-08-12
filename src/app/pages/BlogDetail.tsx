@@ -1,8 +1,10 @@
-import { useMemo } from "react";
+import { useMemo, Fragment } from "react";
 import { useParams, Link } from "react-router";
 import { ArrowLeft, ChevronRight, Calendar, Clock, Share2, MessageCircle } from "lucide-react";
 import { BLOGS } from "../constants/blogs";
 import { BRAND } from "../constants/brand";
+import { AdSense } from "../components/ui/AdSense";
+import { useSEO } from "../hooks/useSEO";
 
 export function BlogDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -11,6 +13,14 @@ export function BlogDetail() {
   const post = useMemo(() => {
     return BLOGS.find((b) => b.slug === slug);
   }, [slug]);
+
+  const seo = useSEO({
+    title: post?.title,
+    description: post?.excerpt,
+    canonical: post ? `/blog/${post.slug}` : '/blog',
+    ogType: 'article',
+    ogImage: post?.image,
+  });
 
   // Find 2 related blog posts (same category, or other latest if not enough)
   const relatedPosts = useMemo(() => {
@@ -69,6 +79,7 @@ export function BlogDetail() {
 
   return (
     <div className="bg-white min-h-screen">
+      {seo}
       {/* ── Main Content Area ── */}
       <article className="pt-24 pb-20 px-6 max-w-4xl mx-auto">
         {/* Navigation / Back link */}
@@ -145,109 +156,166 @@ export function BlogDetail() {
         {/* Article Body */}
         <div className="max-w-3xl mx-auto prose prose-slate md:prose-lg">
           {post.content.map((paragraph, index) => {
-            // Format text helper: **bold** -> <strong>bold</strong>, *italic* -> <em>italic</em>
+            const elements = [];
+            
+            // Format text helper: **bold** -> <strong>bold</strong>, *italic* -> <em>italic</em>, [text](url) -> <a>text</a>
             const formatText = (text: string) => {
               return text
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, p1, p2) => {
+                  const isExternal = p2.startsWith("http://") || p2.startsWith("https://");
+                  const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+                  return `<a href="${p2}"${targetAttr} class="text-[#1F9EB6] font-bold underline hover:text-[#178A9F] transition-colors">${p1}</a>`;
+                })
                 .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
                 .replace(/\*(.*?)\*/g, "<em>$1</em>");
             };
 
             const trimmed = paragraph.trim();
 
-            // Headings
-            if (trimmed.startsWith("### ")) {
-              return (
-                <h3 
-                  key={index}
-                  className="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-4"
-                  dangerouslySetInnerHTML={{ __html: formatText(trimmed.replace("### ", "")) }}
-                />
+            // Horizontal Rule
+            if (trimmed === "---" || trimmed === "***") {
+              elements.push(
+                <hr key={`hr-${index}`} className="my-8 border-slate-200" />
               );
             }
-            if (trimmed.startsWith("## ")) {
-              return (
-                <h2 
-                  key={index}
-                  className="text-2xl md:text-3xl font-bold text-slate-800 mt-10 mb-4"
-                  dangerouslySetInnerHTML={{ __html: formatText(trimmed.replace("## ", "")) }}
-                />
-              );
+            // Markdown Table
+            else if (trimmed.startsWith("|")) {
+              const tableRows = trimmed.split("\n").filter((r) => r.trim().startsWith("|"));
+              if (tableRows.length >= 2) {
+                const headers = tableRows[0].split("|").slice(1, -1).map((h) => h.trim());
+                const contentRows = tableRows.slice(1).filter((row) => !row.includes("---"));
+                elements.push(
+                  <div key={`table-${index}`} className="overflow-x-auto my-8 border border-slate-200 rounded-2xl shadow-sm">
+                    <table className="w-full text-left text-sm text-slate-600 border-collapse">
+                      <thead className="bg-[#F2F6F7] text-slate-800 font-bold border-b border-slate-200">
+                        <tr>
+                          {headers.map((h, i) => (
+                            <th key={i} className="p-4" dangerouslySetInnerHTML={{ __html: formatText(h) }} />
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {contentRows.map((row, rIdx) => {
+                          const cells = row.split("|").slice(1, -1).map((c) => c.trim());
+                          return (
+                            <tr key={rIdx} className="hover:bg-slate-50/50 transition-colors">
+                              {cells.map((cell, cIdx) => (
+                                <td key={cIdx} className="p-4" dangerouslySetInnerHTML={{ __html: formatText(cell) }} />
+                              ))}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
             }
-            if (trimmed.startsWith("# ")) {
-              return (
-                <h1 
-                  key={index}
-                  className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-12 mb-6"
-                  dangerouslySetInnerHTML={{ __html: formatText(trimmed.replace("# ", "")) }}
-                />
-              );
-            }
-
-            // Unordered Lists (if block has lines starting with list markers)
+            // Check if block starts with a heading line
             const lines = trimmed.split("\n");
-            const isUnorderedList = lines.every((line) => {
-              const lt = line.trim();
-              return lt.startsWith("* ") || lt.startsWith("- ") || lt.startsWith("✓ ") || lt.startsWith("• ");
-            });
-            if (isUnorderedList && lines.length > 0) {
-              return (
-                <ul key={index} className="list-disc list-inside space-y-2.5 my-5 text-slate-600 text-base md:text-lg pl-5">
-                  {lines.map((line, i) => {
-                    const cleanLine = line.trim().replace(/^[\*\-\✓\•]\s*/, "");
-                    return (
-                      <li 
-                        key={i} 
-                        className="leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: formatText(cleanLine) }}
-                      />
-                    );
-                  })}
-                </ul>
-              );
-            }
+            const firstLine = lines[0].trim();
 
-            // Ordered Lists (lines starting with "1. ", "2. ", etc.)
-            const isOrderedList = lines.every((line) => {
-              const lt = line.trim();
-              return /^\d+\.\s+/.test(lt);
-            });
-            if (isOrderedList && lines.length > 0) {
-              return (
-                <ol key={index} className="list-decimal list-inside space-y-2.5 my-5 text-slate-600 text-base md:text-lg pl-5">
-                  {lines.map((line, i) => {
-                    const cleanLine = line.trim().replace(/^\d+\.\s+/, "");
-                    return (
-                      <li 
-                        key={i} 
-                        className="leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: formatText(cleanLine) }}
-                      />
-                    );
-                  })}
-                </ol>
-              );
-            }
+            let contentToProcess = trimmed;
 
-            // Standard Paragraph
-            if (index === 0) {
-              return (
-                <p 
-                  key={index} 
-                  className="text-lg md:text-xl text-slate-700 leading-relaxed font-medium mb-6 border-l-4 border-[#1F9EB6] pl-4"
-                  dangerouslySetInnerHTML={{ __html: formatText(trimmed) }}
+            if (firstLine.startsWith("### ")) {
+              elements.push(
+                <h3 
+                  key={`h3-${index}`}
+                  className="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-4"
+                  dangerouslySetInnerHTML={{ __html: formatText(firstLine.replace("### ", "")) }}
                 />
               );
+              contentToProcess = lines.slice(1).join("\n").trim();
+            } else if (firstLine.startsWith("## ")) {
+              elements.push(
+                <h2 
+                  key={`h2-${index}`}
+                  className="text-2xl md:text-3xl font-bold text-slate-800 mt-10 mb-4"
+                  dangerouslySetInnerHTML={{ __html: formatText(firstLine.replace("## ", "")) }}
+                />
+              );
+              contentToProcess = lines.slice(1).join("\n").trim();
+            } else if (firstLine.startsWith("# ")) {
+              elements.push(
+                <h1 
+                  key={`h1-${index}`}
+                  className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-12 mb-6"
+                  dangerouslySetInnerHTML={{ __html: formatText(firstLine.replace("# ", "")) }}
+                />
+              );
+              contentToProcess = lines.slice(1).join("\n").trim();
             }
-            return (
-              <p 
-                key={index} 
-                className="text-slate-600 text-base md:text-lg leading-relaxed mb-6"
-                dangerouslySetInnerHTML={{ __html: formatText(trimmed) }}
-              />
-            );
+
+            if (contentToProcess.length > 0) {
+              const bodyLines = contentToProcess.split("\n").filter((l) => l.trim().length > 0);
+              const isUnorderedList = bodyLines.every((line) => {
+                const lt = line.trim();
+                return lt.startsWith("* ") || lt.startsWith("- ") || lt.startsWith("✓ ") || lt.startsWith("• ");
+              });
+
+              if (isUnorderedList && bodyLines.length > 0) {
+                elements.push(
+                  <ul key={`ul-${index}`} className="list-disc list-inside space-y-2.5 my-5 text-slate-600 text-base md:text-lg pl-5">
+                    {bodyLines.map((line, i) => {
+                      const cleanLine = line.trim().replace(/^[\*\-\✓\•]\s*/, "");
+                      return (
+                        <li 
+                          key={i} 
+                          className="leading-relaxed"
+                          dangerouslySetInnerHTML={{ __html: formatText(cleanLine) }}
+                        />
+                      );
+                    })}
+                  </ul>
+                );
+              } else {
+                const isOrderedList = bodyLines.every((line) => {
+                  const lt = line.trim();
+                  return /^\d+\.\s+/.test(lt);
+                });
+                if (isOrderedList && bodyLines.length > 0) {
+                  elements.push(
+                    <ol key={`ol-${index}`} className="list-decimal list-inside space-y-2.5 my-5 text-slate-600 text-base md:text-lg pl-5">
+                      {bodyLines.map((line, i) => {
+                        const cleanLine = line.trim().replace(/^\d+\.\s+/, "");
+                        return (
+                          <li 
+                            key={i} 
+                            className="leading-relaxed"
+                            dangerouslySetInnerHTML={{ __html: formatText(cleanLine) }}
+                          />
+                        );
+                      })}
+                    </ol>
+                  );
+                } else {
+                  elements.push(
+                    <p 
+                      key={`p-${index}`} 
+                      className={index === 0 && !firstLine.startsWith("#") ? "text-lg md:text-xl text-slate-700 leading-relaxed font-medium mb-6 border-l-4 border-[#1F9EB6] pl-4" : "text-slate-600 text-base md:text-lg leading-relaxed mb-6"}
+                      dangerouslySetInnerHTML={{ __html: formatText(contentToProcess) }}
+                    />
+                  );
+                }
+              }
+            }
+
+            // In-feed ad unit after 3rd paragraph (index === 2)
+            if (index === 2) {
+              elements.push(
+                <AdSense adSlot="blog-detail-infeed" key="infeed-ad" />
+              );
+            }
+
+            return <Fragment key={index}>{elements}</Fragment>;
           })}
         </div>
       </article>
+
+      {/* AdSense Bottom Unit */}
+      <div className="max-w-4xl mx-auto px-6 mb-12">
+        <AdSense adSlot="blog-detail-bottom" />
+      </div>
 
       {/* ── Related Articles Section ── */}
       <section className="bg-slate-50 border-y border-slate-100 py-20 px-6">

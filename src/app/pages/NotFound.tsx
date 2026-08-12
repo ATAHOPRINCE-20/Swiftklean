@@ -1,9 +1,17 @@
 import { Link } from "react-router";
 import { ArrowLeft, Home, Compass } from "lucide-react";
+import { useSEO } from "../hooks/useSEO";
 
 export function NotFound() {
+  const seo = useSEO({
+    title: "Page Not Found",
+    description: "The page you are looking for does not exist on SwiftKlean.",
+    noIndex: true,
+  });
+
   return (
     <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 py-20 bg-slate-50 relative overflow-hidden">
+      {seo}
       {/* Decorative background blur objects */}
       <div className="absolute top-1/4 left-1/10 w-72 h-72 bg-[#BFEAF0]/40 rounded-full blur-3xl -z-10" />
       <div className="absolute bottom-1/4 right-1/10 w-96 h-96 bg-[#1F9EB6]/10 rounded-full blur-3xl -z-10" />

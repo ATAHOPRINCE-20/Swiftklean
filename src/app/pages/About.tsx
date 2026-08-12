@@ -1,13 +1,21 @@
 import { Star, Users, Award, Heart, Shield, Sparkles } from 'lucide-react';
 import { BRAND } from '../constants/brand';
+import { useSEO } from '../hooks/useSEO';
 
 export function About() {
+  const seo = useSEO({
+    title: 'About Us',
+    description: "Learn about SwiftKlean, Mbarara's trusted laundry and cleaning experts since 2018. Read our story, values, and commitment to quality.",
+    canonical: '/about',
+  });
+
   const openWhatsApp = (message: string) => {
     window.open(`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
     <div>
+      {seo}
       {/* Page Header */}
       <section className="relative py-28 px-6 overflow-hidden">
         <img
@@ -19,7 +27,7 @@ export function About() {
         <div className="relative max-w-7xl mx-auto text-center text-white">
           <h1 className="text-5xl md:text-6xl font-bold mb-6">About SwiftKlean</h1>
           <p className="text-xl md:text-2xl text-[#BFEAF0] max-w-3xl mx-auto">
-            Mbarara's trusted cleaning experts since 2018
+            The best cleaning company around Mbarara -western Uganda and Uganda at large
           </p>
         </div>
       </section>

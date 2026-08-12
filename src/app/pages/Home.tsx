@@ -1,9 +1,23 @@
+import { useState, useEffect } from 'react';
 import { HeroSlider } from '../components/HeroSlider';
 import { Star, Users, Clock, CheckCircle2, Heart, Tag, Settings, ThumbsUp } from 'lucide-react';
 import { Link } from 'react-router';
 import { BRAND } from '../constants/brand';
+import { AdSense } from '../components/ui/AdSense';
+import { useSEO } from '../hooks/useSEO';
 
 export function Home() {
+  const seo = useSEO({
+    title: "Professional Cleaning & Laundry Services Near Me in Mbarara",
+    description: "Looking for laundry services near me or dry cleaners near me? SwiftKlean is Mbarara's trusted cleaning company since 2018. We provide professional laundry, residential cleaning, and upholstery cleaning.",
+    canonical: "/",
+  });
+
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const openWhatsApp = (message: string) => {
     window.open(`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
   };
@@ -12,7 +26,7 @@ export function Home() {
     {
       image: "https://images.unsplash.com/photo-1648627667032-d02d79b28066?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
       title: "Laundry Services",
-      description: "Professional washing, drying, and ironing for all your garments. We handle everything from everyday wear to delicate fabrics.",
+      description: "Professional washing clothes, drying, and ironing for all your garments. We handle everything from everyday wear to delicate fabrics as the leading swift dry cleaners in Mbarara.",
       features: ["Wash & Fold", "Dry Cleaning", "Ironing", "Stain Removal"],
       message: "Hi, I'd like to book laundry services"
     },
@@ -34,8 +48,31 @@ export function Home() {
 
   return (
     <div>
-      {/* Hero Slider */}
-      <HeroSlider onBookNow={() => openWhatsApp("Hi, I'd like to get a free quote")} />
+      {seo}
+      {/* Hero Slider — rendered client-side only (react-slick is not SSR compatible).
+          During pre-rendering a static hero placeholder is shown instead. */}
+      {isMounted ? (
+        <HeroSlider onBookNow={() => openWhatsApp("Hi, I'd like to get a free quote")} />
+      ) : (
+        <section className="relative h-[600px] md:h-[700px] bg-slate-900 flex items-center">
+          <img
+            src="https://res.cloudinary.com/dywusgc6j/image/upload/v1781348302/IMG_20260521_193357_385_tk9cv7.jpg"
+            alt="SwiftKlean professional cleaning team at work in Mbarara"
+            className="absolute inset-0 w-full h-full object-cover opacity-60"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/60 to-transparent" />
+          <div className="relative max-w-7xl mx-auto px-6 w-full">
+            <div className="max-w-2xl text-white">
+              <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                Professional Laundry &amp; Cleaning Services in Mbarara
+              </h1>
+              <p className="text-xl md:text-2xl mb-8 text-slate-200">
+                The best cleaning company around Mbarara -western Uganda and Uganda at large. Trusted by 500+ clients since 2018.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Trust Badges */}
       <section className="py-20 px-6 bg-white">
@@ -231,6 +268,11 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      {/* AdSense Unit */}
+      <div className="max-w-7xl mx-auto px-6">
+        <AdSense adSlot="home-middle" />
+      </div>
 
       {/* How It Works */}
       <section className="py-20 px-6 bg-white">

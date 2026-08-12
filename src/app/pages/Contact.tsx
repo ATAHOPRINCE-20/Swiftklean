@@ -1,8 +1,15 @@
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 import { BRAND } from '../constants/brand';
+import { useSEO } from '../hooks/useSEO';
 
 export function Contact() {
+  const seo = useSEO({
+    title: "Contact Us",
+    description: "Get in touch with SwiftKlean for professional cleaning and laundry services in Mbarara. Book online, call us, or message us on WhatsApp for a free quote.",
+    canonical: "/contact",
+  });
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -23,6 +30,7 @@ export function Contact() {
 
   return (
     <div>
+      {seo}
       {/* Page Header */}
       <section className="bg-gradient-to-br from-[#1F9EB6] to-[#178A9F] py-20 px-6">
         <div className="max-w-7xl mx-auto text-center text-white">

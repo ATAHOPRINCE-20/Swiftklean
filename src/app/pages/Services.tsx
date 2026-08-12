@@ -1,11 +1,12 @@
 import { CheckCircle2 } from 'lucide-react';
 import { BRAND } from '../constants/brand';
+import { useSEO } from '../hooks/useSEO';
 
 const SERVICES = [
   {
     image: "https://res.cloudinary.com/dywusgc6j/image/upload/v1781350726/IMG-20260613-WA0007_1_uswdll.jpg",
     title: "Laundry Services",
-    description: "Complete washing, drying, and crisp ironing for everyday clothes, corporate wear, and delicate fabrics. We protect your fabrics while giving them a fresh, retail-ready finish with absolute care.",
+    description: "Complete washing clothes, drying, and crisp ironing for everyday clothes, corporate wear, and delicate fabrics. As the top dry cleaners near me, we protect your fabrics while giving them a fresh, retail-ready finish.",
     features: [
       "Wash, Dry and Fold",
       "Dry Cleaning",
@@ -70,11 +71,18 @@ const SERVICES = [
 ];
 
 export function Services() {
+  const seo = useSEO({
+    title: 'Our Services | Laundry & Cleaning Services Near Me',
+    description: 'Explore our professional cleaning services near me and laundry solutions in Mbarara. We handle wash & fold, dry cleaning, steam cleaner services, deep home cleaning, and upholstery cleaning.',
+    canonical: '/services',
+  });
+
   const openWhatsApp = (message: string) =>
     window.open(`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
 
   return (
     <div>
+      {seo}
       {/* Page Header */}
       <section className="relative py-28 px-6 overflow-hidden">
         <img

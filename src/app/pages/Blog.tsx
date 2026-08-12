@@ -3,8 +3,16 @@ import { Link } from "react-router";
 import { Sparkles, Shirt, Leaf, User, WashingMachine, ChevronRight } from "lucide-react";
 import { BLOGS } from "../constants/blogs";
 import { BRAND } from "../constants/brand";
+import { AdSense } from "../components/ui/AdSense";
+import { useSEO } from "../hooks/useSEO";
 
 export function Blog() {
+  const seo = useSEO({
+    title: "Garment Care & Fabric Hygiene Blog",
+    description: "Read expert tips, cleaning guidelines, fabric care ideas, and laundry advice curated by the specialists at SwiftKlean.",
+    canonical: "/blog",
+  });
+
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
   // Get unique categories for filters
@@ -34,6 +42,7 @@ export function Blog() {
 
   return (
     <div className="bg-white min-h-screen">
+      {seo}
       {/* Inline styles for custom grid pattern and floating animations */}
       <style dangerouslySetInnerHTML={{ __html: `
         @keyframes float-slow {
@@ -165,6 +174,11 @@ export function Blog() {
           ))}
         </div>
       </section>
+
+      {/* AdSense Unit */}
+      <div className="max-w-7xl mx-auto px-6">
+        <AdSense adSlot="blog-middle" />
+      </div>
 
       {/* ── Latest Blogs Section ── */}
       <section className="py-24 px-6 max-w-7xl mx-auto">

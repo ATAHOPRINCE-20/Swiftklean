@@ -14,7 +14,7 @@ const slides: HeroSlide[] = [
   {
     image: "https://res.cloudinary.com/dywusgc6j/image/upload/v1781348302/IMG_20260521_193357_385_tk9cv7.jpg",
     title: "Professional Laundry & Cleaning Services",
-    subtitle: "Speed, hygiene, and reliability you can trust"
+    subtitle: "The best cleaning company around Mbarara -western Uganda and Uganda at large."
   },
   {
     image: "https://res.cloudinary.com/dywusgc6j/image/upload/v1781348144/IMG_0169_ze1w5t.jpg",

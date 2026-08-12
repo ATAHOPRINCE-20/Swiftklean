@@ -1,69 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://swiftklean.com/</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.swiftklean.com/</loc>
+    <lastmod>2026-07-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/services</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.swiftklean.com/services</loc>
+    <lastmod>2026-07-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/about</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.swiftklean.com/about</loc>
+    <lastmod>2026-07-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/blog</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.swiftklean.com/blog</loc>
+    <lastmod>2026-07-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/contact</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.swiftklean.com/contact</loc>
+    <lastmod>2026-07-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/blog/cleaning-services-cost-mbarara</loc>
-    <lastmod>2026-06-29</lastmod>
+    <loc>https://www.swiftklean.com/blog/cleaning-services-cost-mbarara</loc>
+    <lastmod>2026-07-03</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/blog/cleaning-services-mbarara-guide</loc>
-    <lastmod>2026-06-27</lastmod>
+    <loc>https://www.swiftklean.com/blog/cleaning-services-mbarara-guide</loc>
+    <lastmod>2026-07-03</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/blog/ultimate-stain-removal-guide</loc>
+    <loc>https://www.swiftklean.com/blog/ultimate-stain-removal-guide</loc>
     <lastmod>2026-06-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/blog/how-often-to-wash-sheets</loc>
+    <loc>https://www.swiftklean.com/blog/how-often-to-wash-sheets</loc>
     <lastmod>2026-06-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/blog/deep-cleaning-vs-regular-cleaning</loc>
+    <loc>https://www.swiftklean.com/blog/deep-cleaning-vs-regular-cleaning</loc>
     <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://swiftklean.com/blog/five-fabric-care-tips</loc>
+    <loc>https://www.swiftklean.com/blog/five-fabric-care-tips</loc>
     <lastmod>2026-05-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.swiftklean.com/blog/eco-friendly-cleaning-benefits</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.swiftklean.com/blog/time-saving-chores-routine</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.swiftklean.com/privacy-policy</loc>
+    <lastmod>2026-07-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.swiftklean.com/terms-of-service</loc>
+    <lastmod>2026-07-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.swiftklean.com/blog/why-hire-professional-cleaners-mbarara</loc>
+    <lastmod>2026-07-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.swiftklean.com/blog/7-signs-you-need-professional-carpet-cleaning</loc>
+    <lastmod>2026-07-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

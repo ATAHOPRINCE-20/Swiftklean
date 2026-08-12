@@ -83,5 +83,4 @@ const sortedBlogs = rawBlogs.sort((a, b) => {
   return dateB - dateA;
 });
 
-// Enforce limit: Never display more than 6 blogs on the site
-export const BLOGS = sortedBlogs.slice(0, 6);
+export const BLOGS = sortedBlogs;

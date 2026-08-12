@@ -211,7 +211,8 @@ export function Layout() {
               <div className="mb-4">
                 <ImageWithFallback src={logoSrc} alt="SwiftKlean logo" className="h-10 w-auto object-contain brightness-0 invert" />
               </div>
-              <p className="text-sm">{BRAND.tagline}</p>
+              <p className="text-sm mb-3">{BRAND.tagline}</p>
+              <p className="text-sm text-slate-400">The best cleaning company around Mbarara -western Uganda and Uganda at large.</p>
             </div>
             <div>
               <h3 className="font-bold text-white mb-4">Quick Links</h3>
@@ -223,6 +224,7 @@ export function Layout() {
                     </Link>
                   </li>
                 ))}
+
               </ul>
             </div>
             <div>
@@ -251,8 +253,16 @@ export function Layout() {
               </ul>
             </div>
           </div>
-          <div className="border-t border-slate-800 pt-6 text-center text-sm text-slate-500">
-            © 2026 SwiftKlean. All rights reserved.
+          <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-500 gap-4">
+            <div>© 2026 SwiftKlean. All rights reserved.</div>
+            <div className="flex items-center gap-4">
+              <Link to="/privacy-policy" className="hover:text-slate-300 transition-colors">
+                Privacy Policy
+              </Link>
+              <Link to="/terms-of-service" className="hover:text-slate-300 transition-colors">
+                Terms of Service
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

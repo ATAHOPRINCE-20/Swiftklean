@@ -33,4 +33,15 @@ export default defineConfig({
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
+
+  build: {
+    // Client build output
+    outDir: 'dist/client',
+  },
+
+  ssr: {
+    // Ensure the SSR build outputs to dist/server
+    // Run with: vite build --ssr src/entry-server.tsx --outDir dist/server
+    noExternal: ['react-helmet-async'],
+  },
 })
